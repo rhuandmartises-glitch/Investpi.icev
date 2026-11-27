@@ -142,7 +142,7 @@
     if (!started) {
       started = true;
       const script = document.createElement("script");
-      script.src = "app.js?v=globo-investidores-20261118";
+      script.src = "app.js?v=selecao-dupla-20261127";
       script.onerror=()=>{started=false;lock("Não foi possível carregar o painel. Atualize a página.");};
       document.body.append(script);
     }

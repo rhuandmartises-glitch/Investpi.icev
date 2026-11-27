@@ -137,7 +137,14 @@ function bindSelectSearch() {
     const feedback = select.parentElement?.querySelector?.(".choice-feedback") || input.nextElementSibling || {textContent:""};
     const original = Array.from(select.options).filter(option => !option.hidden).map(option => ({value: option.value, text: option.text}));
     const syncInput = () => { if (!select.multiple) input.value = Array.from(select.selectedOptions, option => option.text).join(", "); };
-    const close = () => { list.hidden = true; input.setAttribute("aria-expanded", "false"); feedback.textContent = ""; };
+    const close = () => {
+      if (select.multiple && select.selectedOptions.length < 2) return;
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      feedback.textContent = select.multiple
+        ? `${select.selectedOptions.length} indicadores selecionados: ${Array.from(select.selectedOptions, option => option.text).join("; ")}`
+        : "";
+    };
     const renderOptions = () => {
       const query = normalizedSearch(input.value);
       const matches = original.filter(option => normalizedSearch(option.text).includes(query));
@@ -150,7 +157,10 @@ function bindSelectSearch() {
           if (select.multiple) Array.from(select.options).find(candidate => candidate.value === option.value).selected = !selected.includes(option.value);
           else select.value = option.value;
           select.dispatchEvent(new Event("change", {bubbles: true})); syncInput();
-          if (select.multiple) renderOptions(); else close();
+          if (select.multiple && select.selectedOptions.length < 2) {
+            renderOptions();
+            input.focus();
+          } else close();
         };
         return item;
       }));
@@ -164,7 +174,7 @@ function bindSelectSearch() {
       if (event.key === "Escape") { close(); input.blur(); }
       if (event.key === "Enter") { const first = list.querySelector(".search-option"); if (first) { event.preventDefault(); first.click(); } }
     };
-    input.onblur = () => setTimeout(() => { if (!list.contains(document.activeElement)) { syncInput(); close(); } }, 120);
+    input.onblur = () => setTimeout(() => { if (document.activeElement !== input && !list.contains(document.activeElement)) { syncInput(); close(); } }, 120);
   });
 }
 let analysis = { mode: "suppliers", x: "4", y: "14", indicators: [] };
