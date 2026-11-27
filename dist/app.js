@@ -114,7 +114,7 @@ function normalizedSearch(value) {
 }
 
 function searchableSelect({id, label, placeholder, optionHtml, attributes = "", multiple = false}) {
-  return `<div class="searchable-filter"><label for="${id}-search">${label}</label><input id="${id}-search" type="search" placeholder="${placeholder}" autocomplete="off" data-search-select="${id}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-options"><div id="${id}-options" class="search-options" role="listbox" hidden></div><select id="${id}" class="searchable-native" ${multiple ? "multiple" : ""} ${attributes}>${optionHtml}</select><small class="choice-feedback" role="status"></small></div>`;
+  return `<div class="searchable-filter${multiple ? " searchable-filter-multiple" : ""}"><label for="${id}-search">${label}</label><input id="${id}-search" type="search" placeholder="${placeholder}" autocomplete="off" data-search-select="${id}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${id}-options"><div id="${id}-options" class="search-options" role="listbox"${multiple ? ' aria-multiselectable="true"' : ""} hidden></div><select id="${id}" class="searchable-native" ${multiple ? "multiple" : ""} ${attributes}>${optionHtml}</select><small class="choice-feedback" role="status"></small></div>`;
 }
 
 function bindSelectSearch() {

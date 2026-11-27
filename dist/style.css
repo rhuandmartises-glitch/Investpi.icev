@@ -1116,6 +1116,13 @@ tr.clickable:focus-visible {
   cursor: pointer;
 }
 
+/* A seleção múltipla ocupa espaço na página e mantém as ações acessíveis. */
+.searchable-filter-multiple .search-options {
+  position: static;
+  max-height: 240px;
+  box-shadow: none;
+}
+
 .search-option:hover,
 .search-option:focus-visible,
 .search-option[aria-selected="true"] {
